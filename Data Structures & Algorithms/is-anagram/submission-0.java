@@ -1,0 +1,20 @@
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) return false;
+
+        int[] freq = new int[26];
+        int n = s.length();
+
+        for(char c : s.toCharArray()) {
+            freq[c - 'a']++;
+        }
+
+        for(char c : t.toCharArray()) {
+            if (freq[c - 'a'] == 0) return false;
+            freq[c - 'a']--;
+            n--;
+        }
+
+        return n == 0;
+    }
+}
